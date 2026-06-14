@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Head Hunters International - Corporate Video</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #080D0B;
+            overflow: hidden;
+        }
+
+        .video-container {
+            width: 1080px;
+            height: 1080px;
+            margin: 0 auto;
+            position: relative;
+            background: linear-gradient(135deg, #080D0B 0%, #0a0f0d 100%);
+            overflow: hidden;
+        }
+
+        .scene {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .scene.active {
+            opacity: 1;
+            z-index: 10;
+        }
+
+        /* Scene 1 - Opening */
+        .scene1 {
+            background: linear-gradient(135deg, #080D0B 0%, #0F6E56 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .skyline-background {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 300px;
+            opacity: 0;
+            animation: skylineFadeIn 1.5s ease-out forwards;
+        }
+
+        @keyframes skylineFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 0.3;
+                transform: translateY(0);
+            }
+        }
+
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: #D4A63C;
+            border-radius: 50%;
+            opacity: 0;
+        }
+
+        .particle-float {
+            animation: particleFloat 3s ease-out forwards;
+        }
+
+        @keyframes particleFloat {
+            0% {
+                opacity: 0;
+                transform: translateY(0) translateX(0);
+            }
+            50% {
+                opacity: 0.6;
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-200px) translateX(100px);
+            }
+        }
+
+        .main-text {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            color: #FFFFFF;
+            font-size: 56px;
+            font-weight: 700;
+            line-height: 1.2;
+            max-width: 900px;
+            margin-bottom: 30px;
+            letter-spacing: -0.5px;
+        }
+
+        .text-reveal {
+            opacity: 0;
+            animation: textReveal 1.2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+
+        @keyframes textReveal {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .subtext {
+            position: relative;
+            z-index: 2;
+            color: #9FE1CB;
+            font-size: 24px;
+            font-weight: 400;
+            opacity: 0;
+            animation: textReveal 1.2s cubic-bezier(0.4, 0, 0.2, 1) 0.4s forwards;
+        }
+
+        /* Scene 2 - Challenge */
+        .scene2 {
+            background: linear-gradient(135deg, #080D0B 0%, #0a1812 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .challenge-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            width: 90%;
+            max-width: 900px;
+        }
+
+        .challenge-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .challenge-icon {
+            width: 120px;
+            height: 120px;
+            background: rgba(31, 110, 86, 0.2);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #0F6E56;
+            opacity: 0;
+            animation: iconSlideIn 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+
+        @keyframes iconSlideIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8) translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .challenge-text {
+            color: #FFFFFF;
+            font-size: 16px;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .challenge-title {
+            color: #FFFFFF;
+            font-size: 40px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 40px;
+            opacity: 0;
+            animation: textReveal 1s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+
+        /* Scene 3 - Intro */
+        .scene3 {
+            background: linear-gradient(135deg, #0F6E56 0%, #1D9E75 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .logo-container {
+            width: 200px;
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 40px;
+        }
+
+        .logo-circle {
+            width: 200px;
+            height: 200px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 3px solid #D4A63C;
+            animation: logoPulse 1.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+
+        @keyframes logoPulse {
+            from {
+                transform: scale(0.8);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .logo-text {
+            font-size: 28px;
+            font-weight: 700;
+            color: #FFFFFF;
+            text-align: center;
+            letter-spacing: 2px;
+        }
+
+        .company-info {
+            text-align: center;
+            color: #FFFFFF;
+        }
+
+        .company-name {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            opacity: 0;
+            animation: textReveal 1s cubic-bezier(0.4, 0, 0.2, 1) 0.3s forwards;
+        }
+
+        .company-meta {
+            font-size: 18px;
+            color: #9FE1CB;
+            margin-bottom: 30px;
+            opacity: 0;
+            animation: textReveal 1s cubic-bezier(0.4, 0, 0.2, 1) 0.6s forwards;
+        }
+
+        .company-tagline {
+            font-size: 16px;
+            color: #D4A63C;
+            font-weight: 600;
+            opacity: 0;
+            animation: textReveal 1s cubic-bezier(0.4, 0, 0.2, 1) 0.9s forwards;
+        }
+
+        /* Scene 4 - Recruitment Pipeline */
+        .scene4 {
+            background: linear-gradient(135deg, #080D0B 0%, #0a1812 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .pipeline-container {
+            width: 90%;
+            max-width: 900px;
+        }
+
+        .pipeline-title {
+            color: #FFFFFF;
+            font-size: 44px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 60px;
+            opacity: 0;
+            animation: textReveal 1s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+
+        .pipeline-stages {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 60px;
+        }
+
+        .stage {
+            flex: 1;
+            text-align: center;
+            opacity: 0;
+        }
+
+        .stage-dot {
+            width: 60px;
+            height: 60px;
+            background: #0F6E56;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            color: #FFFFFF;
+            font-size: 24px;
+            border: 3px solid #1D9E75;
+            animation: stagePulse 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+
+        @keyframes stagePulse {
+            from {
+                transform: scale(0);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .stage-label {
+            color: #9FE1CB;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .stage-arrow {
+            width: 40px;
+            height: 3px;
+            background: linear-gradient(90deg, #1D9E75 0%, transparent 100%);
+            margin-bottom: 30px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .service-box {
+            background: rgba(31, 110, 86, 0.15);
+            border: 2px solid #1D9E75;
+            border-radius: 12px;
+            padding: 25px;
+            text-align: center;
+            opacity: 0;
+            animation: boxSlideIn 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+
+        @keyframes boxSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .service-box:nth-child(2) {
+            animation-delay: 0.15s;
+        }
+
+        .service-box:nth-child(3) {
+            animation-delay: 0.3s;
+        }
+
+        .service-box:nth-child(4) {
+            animation-delay: 0.45s;
+        }
+
+        .service-icon {
+            width: 50px;
+            height: 50px;
+            background: #D4A63C;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 12px;
+            color: #080D0B;
+            font-weight: 700;
+        }
+
+        .service-title {
+            color: #FFFFFF;
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        /* Scene 5 - Leadership */
+        .scene5 {
+            background: linear-gradient(135deg, #0F6E56 0%, #1D9E75 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .leadership-container {
+            width: 90%;
+            max-width: 900px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .leadership-text {
+            color: #FFFFFF;
+        }
+
+        .leadership-title {
+            font-size: 44px;
+            font-weight: 700;
+            margin-bottom: 30px;
+            opacity: 0;
+            animation: textReveal 1s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+
+        .leadership-list {
+            list-style: none;
+            opacity: 0;
+            animation: textReveal 1s cubic-bezier(0.4, 0, 0.2, 1) 0.3s forwards;
+        }
+
+        .leadership-list li {
+            color: #9FE1CB;
+            font-size: 16px;
+            margin-bottom: 12px;
+            padding-left: 25px;
+            position: relative;
+            font-weight: 500;
+        }
+
+        .leadership-list li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #D4A63C;
+            font-weight: bold;
+        }
+
+        .growth-chart {
+            position: relative;
+            height: 300px;
+            opacity: 0;
+            animation: fadeIn 1s cubic-bezier(0.4, 0, 0.2, 1) 0.5s forwards;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .chart-bar {
+            position: absolute;
+            bottom: 0;
+            width: 40px;
+            background: linear-gradient(180deg, #D4A63C 0%, #1D9E75 100%);
+            border-radius: 8px 8px 0 0;
+            animation: chartGrow 1.2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+            opacity: 0;
+        }
+
+        @keyframes chartGrow {
+            from {
+                height: 0;
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .bar1 { left: 20px; height: 80px; animation-delay: 0s; }
+        .bar2 { left: 90px; height: 140px; animation-delay: 0.15s; }
+        .bar3 { left: 160px; height: 180px; animation-delay: 0.3s; }
+        .bar4 { left: 230px; height: 220px; animation-delay: 0.45s; }
+
+        /* Scene 6 - Org Development */
+        .scene6 {
+            background: linear-gradient(135deg, #080D0B 0%, #0a1812 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .org-dev-title {
+            color: #FFFFFF;
+            font-size: 44px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 50px;
+            opacity: 0;
+            animation: textReveal 1s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+
+        .org-structure {
+            width: 90%;
+            max-width: 500px;
+            margin-bottom: 40px;
+        }
+
+        .org-node {
+            background: rgba(31, 110, 86, 0.2);
+            border: 2px solid #1D9E75;
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 20px;
+            text-align: center;
+            color: #FFFFFF;
+            font-size: 14px;
+            font-weight: 600;
+            opacity: 0;
+            animation: nodeSlide 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+
+        @keyframes nodeSlide {
+            from {
+                opacity: 0;
+                transform: translateX(-40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .org-node:nth-child(1) { animation-delay: 0s; }
+        .org-node:nth-child(2) { animation-delay: 0.2s; margin-left: 40px; }
+        .org-node:nth-child(3) { animation-delay: 0.4s; }
+
+        .org-services {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            width: 90%;
+            max-width: 600px;
+        }
+
+        .org-service {
+            background: #1D9E75;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            color: #FFFFFF;
+            font-size: 13px;
+            font-weight: 600;
+            opacity: 0;
+            animation: boxSlideIn 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+
+        .org-service:nth-child(1) { animation-delay: 0.3s; }
+        .org-service:nth-child(2) { animation-delay: 0.45s; }
+        .org-service:nth-child(3) { animation-delay: 0.6s; }
+        .org-service:nth-child(4) { animation-delay: 0.75s; }
+
+        /* Scene 7 - Research & Advisory */
+        .scene7 {
+            background: linear-gradient(135deg, #0F6E56 0%, #1D9E75 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .research-advisory-split {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            width: 90%;
+            max-width: 900px;
+        }
+
+        .research-section, .advisory-section {
+            color: #FFFFFF;
+        }
+
+        .section-title {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 25px;
+            color: #FFFFFF;
+            opacity: 0;
+            animation: textReveal 1s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+
+        .research-section .section-title { animation-delay: 0s; }
+        .advisory-section .section-title { animation-delay: 0.2s; }
+
+        .research-item, .advisory-item {
+            background: rgba(255, 255, 255, 0.1);
+            border-left: 4px solid #D4A63C;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 4px;
+            font-size: 14px;
+            opacity: 0;
+            animation: slideInLeft 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .research-item:nth-child(n+2) { animation-delay: calc((0.15s * (var(--item-index, 1) - 1)) + 0.3s); }
+        .advisory-item:nth-child(n+2) { animation-delay: calc((0.15s * (var(--item-index, 1) - 1)) + 0.5s); }
+
+        /* Scene 8 - Impact Stats */
+        .scene8 {
+            background: linear-gradient(135deg, #080D0B 0%, #0a1812 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .impact-title {
+            color: #FFFFFF;
+            font-size: 44px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 60px;
+            opacity: 0;
+            animation: textReveal 1s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            width: 90%;
+            max-width: 800px;
+        }
+
+        .stat-card {
+            background: rgba(31, 110, 86, 0.2);
+            border: 2px solid #1D9E75;
+            border-radius: 16px;
+            padding: 40px;
+            text-align: center;
+            opacity: 0;
+            animation: cardPop 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+
+        @keyframes cardPop {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .stat-card:nth-child(1) { animation-delay: 0.1s; }
+        .stat-card:nth-child(2) { animation-delay: 0.25s; }
+        .stat-card:nth-child(3) { animation-delay: 0.4s; }
+        .stat-card:nth-child(4) { animation-delay: 0.55s; }
+
+        .stat-number {
+            color: #D4A63C;
+            font-size: 56px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            line-height: 1;
+        }
+
+        .stat-label {
+            color: #9FE1CB;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .counter {
+            display: inline-block;
+        }
+
+        /* Scene 9 - CTA */
+        .scene9 {
+            background: linear-gradient(135deg, #0F6E56 0%, #1D9E75 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .cta-headline {
+            color: #FFFFFF;
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 30px;
+            opacity: 0;
+            animation: textReveal 1.2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+            max-width: 900px;
+        }
+
+        .cta-subtext {
+            color: #9FE1CB;
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 50px;
+            opacity: 0;
+            animation: textReveal 1.2s cubic-bezier(0.4, 0, 0.2, 1) 0.3s forwards;
+            letter-spacing: 3px;
+        }
+
+        .contact-info {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 35px;
+            margin-bottom: 40px;
+            max-width: 600px;
+            opacity: 0;
+            animation: slideUp 1s cubic-bezier(0.4, 0, 0.2, 1) 0.6s forwards;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .contact-item {
+            color: #FFFFFF;
+            font-size: 14px;
+            margin-bottom: 12px;
+            font-weight: 500;
+        }
+
+        .contact-item a {
+            color: #D4A63C;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .contact-item a:hover {
+            text-decoration: underline;
+        }
+
+        .tagline-final {
+            color: #D4A63C;
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            opacity: 0;
+            animation: textReveal 1s cubic-bezier(0.4, 0, 0.2, 1) 1s forwards;
+        }
+
+        .talent-network {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            opacity: 0;
+            animation: networkFadeIn 1.5s cubic-bezier(0.4, 0, 0.2, 1) 1.2s forwards;
+        }
+
+        @keyframes networkFadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 0.15;
+            }
+        }
+
+        /* SVG Animations */
+        svg {
+            overflow: visible;
+        }
+
+        .animated-path {
+            stroke-dasharray: 1000;
+            stroke-dashoffset: 1000;
+            animation: drawLine 2s ease-out forwards;
+        }
+
+        @keyframes drawLine {
+            to {
+                stroke-dashoffset: 0;
+            }
+        }
+
+        .rotate-icon {
+            animation: rotate 2s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .pulse-icon {
+            animation: iconPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes iconPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        /* Responsive adjustments for display */
+        @media (max-width: 1280px) {
+            .video-container {
+                width: 100vw;
+                height: 100vw;
+                max-width: 1080px;
+                max-height: 1080px;
+            }
+        }
+
+        .scene-counter {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 12px;
+            z-index: 100;
+        }
+
+        .time-indicator {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 12px;
+            z-index: 100;
+        }
+    </style>
+</head>
+<body>
+    <div class="video-container">
+        <!-- Scene 1: Opening -->
+        <div class="scene scene1 active" data-duration="8">
+            <div class="skyline-background">
+                <svg viewBox="0 0 1080 300" width="1080" height="300">
+                    <polygon points="0,200 50,120 80,150 120,80 160,110 200,50 250,90 300,40 350,100 400,60 450,110 500,70 550,120 600,80 650,130 700,90 750,140 800,100 850,150 900,110 950,160 1000,120 1050,170 1080,140 1080,300 0,300" fill="#1D9E75" opacity="0.3"/>
+                    <polygon points="0,250 40,200 90,220 140,180 190,210 240,170 290,200 340,160 390,190 440,150 490,180 540,140 590,170 640,130 690,160 740,120 790,150 840,110 890,140 940,100 990,130 1040,90 1080,120 1080,300 0,300" fill="#0F6E56" opacity="0.4"/>
+                </svg>
+            </div>
+            <div style="position: relative; z-index: 2;">
+                <div class="main-text text-reveal">Every great organisation is built on great people.</div>
+                <div class="subtext">The wrong hire costs more than you think.</div>
+            </div>
+        </div>
+
+        <!-- Scene 2: Challenge -->
+        <div class="scene scene2" data-duration="8">
+            <div class="challenge-title">Hiring the right talent is harder than ever.</div>
+            <div class="challenge-grid">
+                <div class="challenge-item" style="animation-delay: 0.2s;">
+                    <div class="challenge-icon">
+                        <svg width="60" height="60" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M30 10C19.5 10 11 18.5 11 29C11 39.5 19.5 48 30 48C40.5 48 49 39.5 49 29C49 18.5 40.5 10 30 10ZM30 44C21.7 44 15 37.3 15 29C15 20.7 21.7 14 30 14C38.3 14 45 20.7 45 29C45 37.3 38.3 44 30 44Z" fill="#D4A63C"/>
+                            <path d="M30 20C26.7 20 24 22.7 24 26C24 29.3 26.7 32 30 32C33.3 32 36 29.3 36 26C36 22.7 33.3 20 30 20Z" fill="#D4A63C"/>
+                        </svg>
+                    </div>
+                    <div class="challenge-text">Productivity</div>
+                </div>
+                <div class="challenge-item" style="animation-delay: 0.4s;">
+                    <div class="challenge-icon">
+                        <svg width="60" height="60" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M30 8C17.85 8 8 17.85 8 30C8 42.15 17.85 52 30 52C42.15 52 52 42.15 52 30C52 17.85 42.15 8 30 8ZM30 48C19.95 48 12 40.05 12 30C12 19.95 19.95 12 30 12C40.05 12 48 19.95 48 30C48 40.05 40.05 48 30 48Z" fill="#D4A63C"/>
+                            <path d="M30 18C26.7 18 24 20.7 24 24V30C24 33.3 26.7 36 30 36C33.3 36 36 33.3 36 30V24C36 20.7 33.3 18 30 18Z" fill="#D4A63C"/>
+                        </svg>
+                    </div>
+                    <div class="challenge-text">Culture</div>
+                </div>
+                <div class="challenge-item" style="animation-delay: 0.6s;">
+                    <div class="challenge-icon">
+                        <svg width="60" height="60" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M50 14H38V12C38 11.4 37.6 11 37 11H23C22.4 11 22 11.4 22 12V14H10C8.9 14 8 14.9 8 16V50C8 51.1 8.9 52 10 52H50C51.1 52 52 51.1 52 50V16C52 14.9 51.1 14 50 14ZM26 15H34V18H26V15ZM48 48H12V18H20V20C20 20.6 20.4 21 21 21H39C39.6 21 40 20.6 40 20V18H48V48Z" fill="#D4A63C"/>
+                        </svg>
+                    </div>
+                    <div class="challenge-text">Profitability</div>
+                </div>
+                <div class="challenge-item" style="animation-delay: 0.8s;">
+                    <div class="challenge-icon">
+                        <svg width="60" height="60" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M46 14H40V12C40 10.9 39.1 10 38 10H22C20.9 10 20 10.9 20 12V14H14C12.9 14 12 14.9 12 16V44C12 45.1 12.9 46 14 46H46C47.1 46 48 45.1 48 44V16C48 14.9 47.1 14 46 14ZM24 14H36V16H24V14ZM44 42H16V20H44V42Z" fill="#D4A63C"/>
+                            <path d="M28 26H32V34H28V26Z" fill="#D4A63C"/>
+                        </svg>
+                    </div>
+                    <div class="challenge-text">Growth</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scene 3: Intro -->
+        <div class="scene scene3" data-duration="8">
+            <div class="logo-container">
+                <div class="logo-circle">
+                    <svg width="140" height="140" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="70" cy="70" r="65" stroke="#D4A63C" stroke-width="2" fill="none"/>
+                        <text x="70" y="85" font-size="36" font-weight="bold" fill="#FFFFFF" text-anchor="middle" font-family="Arial, sans-serif">HH</text>
+                    </svg>
+                </div>
+            </div>
+            <div class="company-info">
+                <div class="company-name">HEAD HUNTERS INTERNATIONAL</div>
+                <div class="company-meta">Est. 1995 | Harare, Zimbabwe</div>
+                <div class="company-tagline">Zimbabwe's trusted HR consultancy</div>
+            </div>
+        </div>
+
+        <!-- Scene 4: Recruitment Pipeline -->
+        <div class="scene scene4" data-duration="10">
+            <div class="pipeline-container">
+                <div class="pipeline-title">Recruitment & Selection</div>
+                <div class="pipeline-stages">
+                    <div class="stage" style="animation-delay: 0s;">
+                        <div class="stage-dot" style="animation-delay: 0s;">📄</div>
+                        <div class="stage-label">CV Screening</div>
+                    </div>
+                    <div class="stage-arrow"></div>
+                    <div class="stage" style="animation-delay: 0.2s;">
+                        <div class="stage-dot" style="animation-delay: 0.2s;">💬</div>
+                        <div class="stage-label">Interviews</div>
+                    </div>
+                    <div class="stage-arrow"></div>
+                    <div class="stage" style="animation-delay: 0.4s;">
+                        <div class="stage-dot" style="animation-delay: 0.4s;">✓</div>
+                        <div class="stage-label">Assessments</div>
+                    </div>
+                    <div class="stage-arrow"></div>
+                    <div class="stage" style="animation-delay: 0.6s;">
+                        <div class="stage-dot" style="animation-delay: 0.6s;">🔍</div>
+                        <div class="stage-label">Verification</div>
+                    </div>
+                </div>
+                <div class="services-grid">
+                    <div class="service-box">
+                        <div class="service-icon">1</div>
+                        <div class="service-title">Executive Search</div>
+                    </div>
+                    <div class="service-box">
+                        <div class="service-icon">2</div>
+                        <div class="service-title">Psychometric Testing</div>
+                    </div>
+                    <div class="service-box">
+                        <div class="service-icon">3</div>
+                        <div class="service-title">Assessment Centres</div>
+                    </div>
+                    <div class="service-box">
+                        <div class="service-icon">4</div>
+                        <div class="service-title">Background Verification</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scene 5: Leadership Development -->
+        <div class="scene scene5" data-duration="8">
+            <div class="leadership-container">
+                <div class="leadership-text">
+                    <div class="leadership-title">Leadership Development</div>
+                    <ul class="leadership-list">
+                        <li>Leadership Development</li>
+                        <li>Executive Coaching</li>
+                        <li>Mentoring Programs</li>
+                        <li>Change Management</li>
+                        <li>Performance Management</li>
+                        <li>Train-the-Trainer</li>
+                    </ul>
+                </div>
+                <div class="growth-chart">
+                    <div class="chart-bar bar1"></div>
+                    <div class="chart-bar bar2"></div>
+                    <div class="chart-bar bar3"></div>
+                    <div class="chart-bar bar4"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scene 6: Organisational Development -->
+        <div class="scene scene6" data-duration="8">
+            <div class="org-dev-title">Organisational Development</div>
+            <div class="org-structure">
+                <div class="org-node">Strategy</div>
+                <div class="org-node">Process Optimisation</div>
+                <div class="org-node">Workforce Excellence</div>
+            </div>
+            <div class="org-services">
+                <div class="org-service">Job Evaluation</div>
+                <div class="org-service">Restructuring</div>
+                <div class="org-service">Strategy Facilitation</div>
+                <div class="org-service">Process Re-engineering</div>
+            </div>
+        </div>
+
+        <!-- Scene 7: Research & Advisory -->
+        <div class="scene scene7" data-duration="9">
+            <div class="research-advisory-split">
+                <div class="research-section">
+                    <div class="section-title">Research</div>
+                    <div class="research-item" style="--item-index: 1;">Salary Surveys</div>
+                    <div class="research-item" style="--item-index: 2;">Culture Audits</div>
+                    <div class="research-item" style="--item-index: 3;">Employee Engagement</div>
+                    <div class="research-item" style="--item-index: 4;">Market Research</div>
+                </div>
+                <div class="advisory-section">
+                    <div class="section-title">Advisory</div>
+                    <div class="advisory-item" style="--item-index: 1;">HR Outsourcing</div>
+                    <div class="advisory-item" style="--item-index: 2;">Industrial Relations</div>
+                    <div class="advisory-item" style="--item-index: 3;">Labour Compliance</div>
+                    <div class="advisory-item" style="--item-index: 4;">Strategic Advice</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scene 8: Impact Stats -->
+        <div class="scene scene8" data-duration="8">
+            <div class="impact-title">Our Impact</div>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number"><span class="counter" data-target="1000">0</span>+</div>
+                    <div class="stat-label">Successful Placements</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number"><span class="counter" data-target="500">0</span>+</div>
+                    <div class="stat-label">Jobs Posted</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number"><span class="counter" data-target="30">0</span>+</div>
+                    <div class="stat-label">Years of Trust</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">5</div>
+                    <div class="stat-label">Core Service Areas</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scene 9: Call to Action -->
+        <div class="scene scene9" data-duration="12">
+            <svg class="talent-network" viewBox="0 0 1080 1080" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <pattern id="dots" x="0" y="0" width="200" height="200" patternUnits="userSpaceOnUse">
+                        <circle cx="100" cy="100" r="3" fill="#D4A63C" opacity="0.3"/>
+                    </pattern>
+                </defs>
+                <rect width="1080" height="1080" fill="url(#dots)"/>
+                <line x1="200" y1="200" x2="800" y2="300" stroke="#D4A63C" stroke-width="1" opacity="0.3"/>
+                <line x1="300" y1="400" x2="900" y2="500" stroke="#D4A63C" stroke-width="1" opacity="0.3"/>
+                <line x1="400" y1="600" x2="700" y2="700" stroke="#D4A63C" stroke-width="1" opacity="0.3"/>
+            </svg>
+            <div class="cta-headline">Your Next Great Hire Starts Here.</div>
+            <div class="cta-subtext">Recruit. Develop. Transform.</div>
+            <div class="contact-info">
+                <div class="contact-item"><strong>Website:</strong> <a href="https://headhunters.co.zw" target="_blank">headhunters.co.zw</a></div>
+                <div class="contact-item"><strong>Email:</strong> <a href="mailto:info@headhunters.co.zw">info@headhunters.co.zw</a></div>
+                <div class="contact-item"><strong>Phone:</strong> <a href="tel:+263242252551">0242 252551–4</a></div>
+                <div class="contact-item"><strong>Address:</strong> 2nd Floor, Celestial Park, Borrowdale, Harare</div>
+            </div>
+            <div class="tagline-final">"We find people who fit."</div>
+        </div>
+
+        <div class="scene-counter">Scene <span id="scene-number">1</span> | <span id="timer">00:00</span></div>
+        <div class="time-indicator">Total Duration: <span id="total-time">00:00</span></div>
+    </div>
+
+    <script>
+        class VideoPresentation {
+            constructor() {
+                this.scenes = document.querySelectorAll('.scene');
+                this.currentScene = 0;
+                this.totalDuration = 0;
+                this.startTime = Date.now();
+                this.isPlaying = true;
+                
+                // Calculate total duration
+                this.scenes.forEach(scene => {
+                    this.totalDuration += parseInt(scene.dataset.duration) || 5;
+                });
+                
+                this.init();
+            }
+
+            init() {
+                this.displayScene(0);
+                this.animate();
+                document.addEventListener('click', () => this.togglePlayPause());
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === ' ') {
+                        e.preventDefault();
+                        this.togglePlayPause();
+                    }
+                });
+            }
+
+            displayScene(index) {
+                this.scenes.forEach((scene, i) => {
+                    scene.classList.remove('active');
+                });
+                this.scenes[index].classList.add('active');
+                document.getElementById('scene-number').textContent = index + 1;
+            }
+
+            animate() {
+                if (!this.isPlaying) {
+                    requestAnimationFrame(() => this.animate());
+                    return;
+                }
+
+                const elapsed = (Date.now() - this.startTime) / 1000;
+                let sceneIndex = 0;
+                let sceneTime = 0;
+
+                for (let i = 0; i < this.scenes.length; i++) {
+                    const duration = parseInt(this.scenes[i].dataset.duration) || 5;
+                    if (elapsed >= sceneTime && elapsed < sceneTime + duration) {
+                        sceneIndex = i;
+                        break;
+                    }
+                    sceneTime += duration;
+                }
+
+                if (sceneIndex !== this.currentScene) {
+                    this.currentScene = sceneIndex;
+                    this.displayScene(sceneIndex);
+                }
+
+                // Update timers
+                const minutes = Math.floor(elapsed / 60);
+                const seconds = Math.floor(elapsed % 60);
+                const totalMinutes = Math.floor(this.totalDuration / 60);
+                const totalSeconds = Math.floor(this.totalDuration % 60);
+
+                document.getElementById('timer').textContent = 
+                    `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+                document.getElementById('total-time').textContent = 
+                    `${String(totalMinutes).padStart(2, '0')}:${String(totalSeconds).padStart(2, '0')}`;
+
+                // Counter animations for Scene 8
+                if (this.currentScene === 7) { // Scene 8 (0-indexed)
+                    this.animateCounters();
+                }
+
+                // Loop the presentation
+                if (elapsed >= this.totalDuration) {
+                    this.startTime = Date.now();
+                }
+
+                requestAnimationFrame(() => this.animate());
+            }
+
+            animateCounters() {
+                const counters = document.querySelectorAll('.counter');
+                counters.forEach(counter => {
+                    const target = parseInt(counter.dataset.target);
+                    const current = parseInt(counter.textContent);
+                    if (current < target) {
+                        const increment = Math.ceil(target / 60);
+                        counter.textContent = Math.min(current + increment, target);
+                    }
+                });
+            }
+
+            togglePlayPause() {
+                this.isPlaying = !this.isPlaying;
+            }
+        }
+
+        // Particle system for Scene 1
+        function createParticles() {
+            const container = document.querySelector('.scene1');
+            const particleCount = 30;
+
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle particle-float';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.animation = `particleFloat ${2 + Math.random() * 2}s ease-out forwards`;
+                particle.style.animationDelay = Math.random() * 1.5 + 's';
+                container.appendChild(particle);
+            }
+        }
+
+        // Initialize when DOM is ready
+        window.addEventListener('DOMContentLoaded', () => {
+            createParticles();
+            new VideoPresentation();
+        });
+    </script>
+</body>
+</html>
